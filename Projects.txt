@@ -1,0 +1,11 @@
+ GITHUB:https://github.com/rupammajumdar/KrishiDristi-1.0
+ Deploy link: https://krishi-dristi-1-0.vercel.app/
+
+
+
+ GITHUB:https://github.com/rupammajumdar/CampusKart
+ Deploy link: https://campus-kart-nine.vercel.app/
+
+
+ 
+ 
