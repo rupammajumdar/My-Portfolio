@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#050505] text-white">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUPAM — Data Analyst &amp; AI/ML Developer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Syne (oversized display) & Space Grotesk / Inter (editorial body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            grotesk: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#050505',
+            surface: '#0d0d0d',
+            borderSubtle: '#27272a',
+            zincMuted: '#a1a1aa',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="bg-[#050505] text-white selection:bg-white selection:text-black">
+
+  <!-- Subtle grain texture -->
+  <div class="noise-overlay"></div>
+
+  <!-- Top Razor-Thin Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Minimal Floating Section HUD (bottom-left so it doesn't overlap Ask AI button) -->
+  <div id="scroll-hud" class="fixed bottom-6 left-6 z-40 hidden sm:flex items-center gap-3 px-4 py-2 rounded-full glass-border text-[11px] font-grotesk uppercase tracking-[0.2em] text-zinc-300 pointer-events-none">
+    <span id="hud-section" class="text-white font-semibold">01 / 08</span>
+    <span class="w-1 h-1 rounded-full bg-zinc-600"></span>
+    <span id="hud-percent">0%</span>
+  </div>
+
+  <!-- Custom Cursor (Desktop) -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ========================================================= -->
+  <!-- 1. PLAYFUL CHARACTER-BY-CHARACTER LOADING ANIMATION       -->
+  <!-- ========================================================= -->
+  <div id="loader" class="fixed inset-0 z-[100] bg-[#050505] flex flex-col items-center justify-center transition-transform duration-[900ms] ease-[cubic-bezier(0.76,0,0.24,1)]">
+    <div class="relative flex items-center justify-center h-28 sm:h-36 md:h-44 w-full px-6 overflow-hidden">
+      <div id="rupam-stage" class="rupam-stage font-display font-extrabold text-5xl sm:text-7xl md:text-9xl tracking-tighter uppercase text-white absolute">
+        <span id="ch-r" class="rupam-char">R</span>
+        <span id="ch-u" class="rupam-char">U</span>
+        <span id="ch-p" class="rupam-char">P</span>
+        <span id="ch-a" class="rupam-char">A</span>
+        <span id="ch-m" class="rupam-char">M</span>
+      </div>
+      <div class="loader-mask absolute">
+        <span id="loader-text-2" class="loader-word font-display font-extrabold text-4xl sm:text-6xl md:text-8xl tracking-tighter uppercase text-white">
+          PORTFOLIO
+        </span>
+      </div>
+    </div>
+    <div class="mt-6 w-44 h-[1px] bg-zinc-800 overflow-hidden rounded-full">
+      <div id="loader-bar" class="h-full bg-white w-0 transition-all duration-[600ms] ease-out"></div>
+    </div>
+    <p id="loader-sub" class="mt-3 text-[11px] font-grotesk uppercase tracking-[0.3em] text-zinc-500 transition-opacity duration-500">Data &bull; Intelligence &bull; 2026</p>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. FIXED MINIMAL NAVIGATION                                -->
+  <!-- ========================================================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#home" class="font-display font-extrabold text-xl tracking-tight hover:opacity-80 transition">
+        RUPAM<span class="text-zinc-500">.</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-xs font-grotesk uppercase tracking-[0.18em] text-zinc-400">
+        <a href="#home" class="hover:text-white transition">Home</a>
+        <a href="#about" class="hover:text-white transition">About</a>
+        <a href="#experience" class="hover:text-white transition">Experience</a>
+        <a href="#services" class="hover:text-white transition">Services</a>
+        <a href="#projects" class="hover:text-white transition">Projects</a>
+        <a href="#play" class="hover:text-white transition">Play</a>
+        <button type="button" data-open-chat class="px-4 py-2 rounded-full border border-white/25 text-white hover:bg-white hover:text-black transition">
+          Ask AI
+        </button>
+        <a href="#contact" class="px-4 py-2 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="menu-toggle" aria-label="Toggle Menu" class="md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-full border border-white/15 bg-white/5">
+        <span class="w-4 h-[1.5px] bg-white transition-transform duration-300" id="bar-1"></span>
+        <span class="w-4 h-[1.5px] bg-white mt-1.5 transition-transform duration-300" id="bar-2"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-[#09090b]/95 backdrop-blur-xl border-b border-zinc-800 px-6 py-6">
+      <div class="flex flex-col gap-5 text-sm font-grotesk uppercase tracking-[0.2em] text-zinc-300">
+        <a href="#home" class="mobile-link hover:text-white">Home</a>
+        <a href="#about" class="mobile-link hover:text-white">About</a>
+        <a href="#experience" class="mobile-link hover:text-white">Experience</a>
+        <a href="#services" class="mobile-link hover:text-white">Services</a>
+        <a href="#projects" class="mobile-link hover:text-white">Projects</a>
+        <a href="#play" class="mobile-link hover:text-white">Play</a>
+        <button type="button" data-open-chat class="mobile-link text-left text-zinc-200 hover:text-white">Ask Rupam AI &rarr;</button>
+        <a href="#contact" class="mobile-link text-white font-semibold pt-2 border-t border-zinc-800">Contact &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- 3. HERO SECTION (#home)                                   -->
+    <!-- ========================================================= -->
+    <section id="home" class="relative min-h-screen flex flex-col justify-between pt-28 pb-10 px-5 sm:px-8 max-w-7xl mx-auto">
+      <!-- Top Hero Meta Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-border text-xs font-grotesk tracking-wider text-zinc-300">
+          <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+          Available for collaborations &amp; internships &mdash; 2026
+        </div>
+        <p class="text-xs font-grotesk uppercase tracking-[0.22em] text-zinc-500">
+          NIT Raipur &bull; India &bull; IST (UTC+5:30)
+        </p>
+      </div>
+
+      <!-- Centerpiece Grid: Oversized Split-Text Typography + 3D Figurine Portrait -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center my-12">
+        <div id="hero-text-col" class="lg:col-span-7 z-10 will-change-transform">
+          <p class="font-grotesk uppercase tracking-[0.25em] text-xs sm:text-sm text-zinc-400 mb-4 reveal">
+            Data Analyst &amp; AI/ML &bull; MERN Stack Developer
+          </p>
+          <h1 id="hero-title" class="font-display font-extrabold text-[15vw] sm:text-[11vw] lg:text-[7.2rem] xl:text-[8.5rem] leading-[0.88] tracking-tighter uppercase text-white reveal reveal-delay-1 flex flex-wrap gap-x-2">
+            <span id="hero-split-left" class="inline-block will-change-transform">RU</span><span id="hero-split-right" class="inline-block will-change-transform">PAM</span>
+          </h1>
+          <div class="mt-6 max-w-xl reveal reveal-delay-2">
+            <p class="text-zinc-400 text-base sm:text-lg leading-relaxed">
+              Sophomore at NIT Raipur turning raw datasets into predictive intelligence, scalable full-stack products, and decision-ready visual stories.
+            </p>
+          </div>
+          <div class="mt-8 flex flex-wrap items-center gap-4 reveal reveal-delay-3">
+            <a href="#projects" class="px-6 py-3 rounded-full bg-white text-black font-grotesk font-semibold text-xs uppercase tracking-[0.18em] hover:bg-zinc-200 transition">
+              View Projects
+            </a>
+            <button type="button" data-open-chat class="px-6 py-3 rounded-full glass-border text-white font-grotesk font-medium text-xs uppercase tracking-[0.18em] hover:border-white/50 hover:bg-white/[0.06] transition">
+              Chat with my AI &rarr;
+            </button>
+            <a href="/api/resume" download class="px-5 py-3 rounded-full border border-white/15 text-zinc-300 font-grotesk font-medium text-xs uppercase tracking-[0.18em] hover:text-white hover:border-white/40 transition">
+              Resume &darr;
+            </a>
+            <a href="/api/profile/pdf?focus=full" download class="px-5 py-3 rounded-full border border-white/15 text-zinc-300 font-grotesk font-medium text-xs uppercase tracking-[0.18em] hover:text-white hover:border-white/40 transition">
+              Download PDF &darr;
+            </a>
+          </div>
+        </div>
+
+        <!-- 3D Figurine Portrait Frame -->
+        <div id="hero-fig-col" class="lg:col-span-5 flex justify-center lg:justify-end reveal reveal-delay-2 will-change-transform">
+          <div class="portrait-container relative w-full max-w-[360px] sm:max-w-[400px] aspect-[4/5] rounded-2xl overflow-hidden border border-white/15 bg-zinc-950 shadow-2xl">
+            <img
+              src="/static/assets/rupam-3d.jpg"
+              alt="Rupam Mazumder 3D Figurine"
+              class="portrait-frame w-full h-full object-cover object-center"
+            />
+            <!-- Subtle vignette overlay -->
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/85 via-transparent to-black/15"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between text-[11px] font-grotesk uppercase tracking-[0.2em] text-zinc-200">
+              <span>01 / Avatar</span>
+              <span>Rupam 3D Edition</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimal Scroll Indicator -->
+      <div class="flex items-center justify-between pt-6 border-t border-white/10 text-xs font-grotesk uppercase tracking-[0.2em] text-zinc-500">
+        <span>Scroll to explore</span>
+        <span class="inline-flex items-center gap-2 text-zinc-300">
+          <span class="w-12 h-[1px] bg-zinc-500"></span>
+          01
+        </span>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VELOCITY-REACTIVE MARQUEE RIBBON                          -->
+    <!-- ========================================================= -->
+    <div class="relative py-8 border-y border-white/10 bg-[#08080a] overflow-hidden select-none">
+      <div id="marquee-skew" class="marquee-wrap transition-transform duration-150 ease-out">
+        <div id="marquee-track" class="marquee-track font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight">
+          <span class="text-white">DATA ANALYTICS</span>
+          <span class="text-zinc-600">&bull;</span>
+          <span class="text-outline">AI / ML</span>
+          <span class="text-zinc-600">&bull;</span>
+          <span class="text-white">MERN STACK</span>
+          <span class="text-zinc-600">&bull;</span>
+          <span class="text-outline">GENERATIVE AI</span>
+          <span class="text-zinc-600">&bull;</span>
+          <span class="text-white">DATA ANALYTICS</span>
+          <span class="text-zinc-600">&bull;</span>
+          <span class="text-outline">AI / ML</span>
+          <span class="text-zinc-600">&bull;</span>
+          <span class="text-white">MERN STACK</span>
+          <span class="text-zinc-600">&bull;</span>
+          <span class="text-outline">GENERATIVE AI</span>
+          <span class="text-zinc-600">&bull;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 4. ABOUT SECTION (#about)                                 -->
+    <!-- ========================================================= -->
+    <section id="about" class="py-24 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-4">
+          <p class="text-xs font-grotesk uppercase tracking-[0.25em] text-zinc-500 reveal">02 / About</p>
+          <p class="mt-4 text-sm text-zinc-400 max-w-xs reveal reveal-delay-1">
+            Combining statistical rigor, modern machine learning, and minimalist design to turn complex insights into real-world impact.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8">
+          <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-white reveal">
+            I build <span class="text-zinc-500">predictive models,</span> full-stack web apps, and dashboards that turn noise into <span class="text-zinc-500">signal.</span>
+          </h2>
+
+          <p class="mt-8 text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl reveal reveal-delay-1">
+            I’m <strong class="text-white font-medium">Rupam Mazumder</strong>, a BTech sophomore at <strong class="text-white font-medium">NIT Raipur</strong>. I work as a Data Analyst at <strong class="text-white font-medium">Bluestock™</strong> and as a Data Analyst Intern at <strong class="text-white font-medium">Axiom Energy</strong>, while mentoring students at Open Links Foundation and leading initiatives across Innovation Cell, E-Cell, and TEAM METSO.
+          </p>
+
+          <!-- Key Stats Grid -->
+          <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6 reveal reveal-delay-2">
+            <div class="p-6 rounded-2xl glass-border">
+              <div class="stat-counter font-display font-bold text-4xl sm:text-5xl text-white" data-target="2" data-suffix="×">0×</div>
+              <p class="mt-2 text-xs font-grotesk uppercase tracking-[0.18em] text-zinc-400">Hackathon &amp; Case Study Winner</p>
+            </div>
+            <div class="p-6 rounded-2xl glass-border">
+              <div class="stat-counter font-display font-bold text-4xl sm:text-5xl text-white" data-target="7" data-suffix="+">0+</div>
+              <p class="mt-2 text-xs font-grotesk uppercase tracking-[0.18em] text-zinc-400">Active Roles &amp; Leadership</p>
+            </div>
+            <div class="p-6 rounded-2xl glass-border">
+              <div class="font-display font-bold text-4xl sm:text-5xl text-white">NIT</div>
+              <p class="mt-2 text-xs font-grotesk uppercase tracking-[0.18em] text-zinc-400">Raipur &bull; Jindal Steel Finalist</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. TECHNOLOGIES GRID                                      -->
+    <!-- ========================================================= -->
+    <section class="py-20 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <p class="text-xs font-grotesk uppercase tracking-[0.25em] text-zinc-500">03 / Stack</p>
+          <h3 class="mt-2 font-display font-bold text-2xl sm:text-4xl tracking-tight">Technologies I work with</h3>
+        </div>
+        <p class="text-xs font-grotesk uppercase tracking-[0.18em] text-zinc-500">Analytics &bull; AI/ML &bull; MERN</p>
+      </div>
+
+      <div id="tech-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 reveal reveal-delay-1">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. EXPERIENCE & LEADERSHIP (#experience)                  -->
+    <!-- ========================================================= -->
+    <section id="experience" class="py-24 sm:py-28 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14 reveal">
+        <div>
+          <p class="text-xs font-grotesk uppercase tracking-[0.25em] text-zinc-500">04 / Journey</p>
+          <h2 class="mt-3 font-display font-bold text-3xl sm:text-5xl tracking-tight">Experience &amp; Roles</h2>
+        </div>
+        <p class="text-sm text-zinc-400 max-w-xs">Industry analytics exposure alongside campus leadership and mentorship.</p>
+      </div>
+
+      <div id="experience-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 reveal reveal-delay-1">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 7. SERVICES SECTION (#services)                           -->
+    <!-- ========================================================= -->
+    <section id="services" class="py-24 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/10">
+      <div class="mb-14 reveal">
+        <p class="text-xs font-grotesk uppercase tracking-[0.25em] text-zinc-500">05 / Services</p>
+        <h2 class="mt-3 font-display font-bold text-3xl sm:text-5xl lg:text-6xl tracking-tight">What I can do</h2>
+      </div>
+
+      <div id="services-list" class="border-t border-white/10 reveal reveal-delay-1">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 8. FEATURED PROJECTS (#projects)                          -->
+    <!-- ========================================================= -->
+    <section id="projects" class="py-24 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14 reveal">
+        <div>
+          <p class="text-xs font-grotesk uppercase tracking-[0.25em] text-zinc-500">06 / Selected Work</p>
+          <h2 class="mt-3 font-display font-bold text-3xl sm:text-5xl lg:text-6xl tracking-tight">Featured Projects</h2>
+        </div>
+        <p class="text-sm text-zinc-400">Click any project to inspect problem, approach &amp; live links.</p>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal reveal-delay-1">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 9. INTERACTIVE PLAY SECTION (#play)                       -->
+    <!-- ========================================================= -->
+    <section id="play" class="py-24 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <p class="text-xs font-grotesk uppercase tracking-[0.25em] text-zinc-500">07 / Play</p>
+          <h2 class="mt-3 font-display font-bold text-3xl sm:text-5xl tracking-tight">AI/ML Playground</h2>
+        </div>
+        <!-- Mode Toggle -->
+        <div class="inline-flex p-1 rounded-full glass-border w-fit">
+          <button id="tab-neural" class="px-5 py-2 rounded-full text-xs font-grotesk uppercase tracking-[0.15em] bg-white text-black transition">
+            Neural Nodes
+          </button>
+          <button id="tab-simulator" class="px-5 py-2 rounded-full text-xs font-grotesk uppercase tracking-[0.15em] text-zinc-400 hover:text-white transition">
+            Insight Simulator
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode 1: Neural Data Node Canvas -->
+      <div id="panel-neural" class="relative rounded-3xl overflow-hidden border border-white/15 bg-[#09090b] h-[380px] sm:h-[440px] reveal reveal-delay-1">
+        <canvas id="neural-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+        <div class="pointer-events-none absolute top-5 left-6 right-6 flex items-center justify-between text-xs font-grotesk uppercase tracking-[0.2em] text-zinc-400">
+          <span>Move cursor / touch to connect nodes</span>
+          <span id="node-counter">Nodes: 55</span>
+        </div>
+      </div>
+
+      <!-- Mode 2: Interactive Data Insight Simulator -->
+      <div id="panel-simulator" class="hidden rounded-3xl border border-white/15 bg-[#09090b] p-6 sm:p-10 reveal reveal-delay-1">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-4 space-y-6">
+            <div>
+              <div class="flex justify-between text-xs font-grotesk uppercase tracking-[0.16em] text-zinc-300 mb-2">
+                <span>Model Complexity</span>
+                <span id="val-complexity">60%</span>
+              </div>
+              <input type="range" id="slider-complexity" min="10" max="100" value="60" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-grotesk uppercase tracking-[0.16em] text-zinc-300 mb-2">
+                <span>Data Cleanliness</span>
+                <span id="val-cleanliness">80%</span>
+              </div>
+              <input type="range" id="slider-cleanliness" min="20" max="100" value="80" class="w-full" />
+            </div>
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+              <p class="text-[11px] font-grotesk uppercase tracking-[0.18em] text-zinc-500">Projected F1 Score</p>
+              <p id="projected-score" class="mt-1 font-display font-bold text-4xl text-white">0.89</p>
+              <p id="projected-note" class="mt-1 text-xs text-zinc-400">Balanced bias-variance tradeoff.</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 h-[280px] sm:h-[320px] rounded-2xl bg-black/60 border border-white/10 p-4">
+            <canvas id="sim-canvas" class="w-full h-full block"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 10. CONTACT SECTION (#contact)                            -->
+    <!-- ========================================================= -->
+    <section id="contact" class="py-24 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/10">
+      <div class="reveal">
+        <p class="text-xs font-grotesk uppercase tracking-[0.25em] text-zinc-500">08 / Contact</p>
+        <h2 class="mt-4 font-display font-extrabold text-4xl sm:text-6xl lg:text-8xl leading-[0.95] tracking-tighter uppercase text-white">
+          LET&rsquo;S BUILD<br />
+          <span class="text-zinc-500">SOMETHING</span><br />
+          INTELLIGENT.
+        </h2>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Direct Email + Copy -->
+        <div class="lg:col-span-5 space-y-6 reveal reveal-delay-1">
+          <p class="text-zinc-400 text-base leading-relaxed">
+            Have a dataset to untangle, an AI/ML concept to prototype, or a full-stack product to ship? Send a message here or chat directly with my AI agent.
+          </p>
+
+          <button id="copy-email-btn" class="group w-full sm:w-auto flex items-center justify-between gap-4 px-6 py-4 rounded-2xl glass-border hover:border-white/40 transition text-left">
+            <div>
+              <p class="text-[11px] font-grotesk uppercase tracking-[0.2em] text-zinc-500">Direct Email (Click to copy)</p>
+              <p class="mt-1 font-grotesk font-medium text-white" id="direct-email">majumdarrupam82@gmail.com</p>
+            </div>
+            <span id="copy-badge" class="px-3 py-1 rounded-full bg-white/10 text-[10px] font-grotesk uppercase tracking-[0.15em] text-zinc-200 group-hover:bg-white group-hover:text-black transition">
+              Copy
+            </span>
+          </button>
+
+          <!-- Social Links -->
+          <div class="pt-4 flex flex-wrap gap-3">
+            <a href="https://github.com/rupammajumdar" target="_blank" rel="noreferrer" class="px-4 py-2 rounded-full border border-white/15 text-xs font-grotesk uppercase tracking-[0.16em] text-zinc-300 hover:bg-white hover:text-black transition">GitHub</a>
+            <a href="https://www.linkedin.com/in/rupam2007/" target="_blank" rel="noreferrer" class="px-4 py-2 rounded-full border border-white/15 text-xs font-grotesk uppercase tracking-[0.16em] text-zinc-300 hover:bg-white hover:text-black transition">LinkedIn</a>
+            <a href="https://www.instagram.com/rupam.py" target="_blank" rel="noreferrer" class="px-4 py-2 rounded-full border border-white/15 text-xs font-grotesk uppercase tracking-[0.16em] text-zinc-300 hover:bg-white hover:text-black transition">Instagram</a>
+            <a href="/api/resume" download class="px-4 py-2 rounded-full border border-white/15 text-xs font-grotesk uppercase tracking-[0.16em] text-zinc-300 hover:bg-white hover:text-black transition">Resume &darr;</a>
+            <a href="/api/profile/pdf?focus=full" download class="px-4 py-2 rounded-full border border-white/15 text-xs font-grotesk uppercase tracking-[0.16em] text-zinc-300 hover:bg-white hover:text-black transition">Download PDF &darr;</a>
+            <button type="button" data-open-chat class="px-4 py-2 rounded-full bg-white/10 border border-white/25 text-xs font-grotesk uppercase tracking-[0.16em] text-white hover:bg-white hover:text-black transition">Ask AI Agent</button>
+          </div>
+        </div>
+
+        <!-- Live Contact Form (wired to /api/contact -> Telegram + backup log) -->
+        <form id="contact-form" class="lg:col-span-7 space-y-5 reveal reveal-delay-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <input id="contact-name" type="text" required placeholder="Your Name" class="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/50 transition" />
+            <input id="contact-info" type="text" required placeholder="Email, Phone, or Handle" class="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/50 transition" />
+          </div>
+          <input id="contact-topic" type="text" placeholder="Topic (e.g., Internship, Collaboration, Project Inquiry)" class="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/50 transition" />
+          <textarea id="contact-message" rows="4" required placeholder="Tell me about your data, AI/ML, or web project..." class="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/50 transition resize-none"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <button id="contact-submit-btn" type="submit" class="px-8 py-3.5 rounded-full bg-white text-black font-grotesk font-semibold text-xs uppercase tracking-[0.2em] hover:bg-zinc-200 transition">
+              Send Message &rarr;
+            </button>
+            <span id="form-status" class="text-xs font-grotesk text-zinc-400 hidden"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-white/10 px-5 sm:px-8 py-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-grotesk uppercase tracking-[0.18em] text-zinc-500">
+    <span>&copy; 2026 RUPAM MAZUMDER. All rights reserved.</span>
+    <span>Data &bull; AI/ML &bull; Powered by Gemini</span>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- PROJECT DETAIL MODAL                                      -->
+  <!-- ========================================================= -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-[#0d0d0d] border border-white/15 p-6 sm:p-10 shadow-2xl">
+      <button id="close-modal" aria-label="Close modal" class="absolute top-5 right-5 w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-zinc-300 hover:bg-white hover:text-black transition">
+        &#10005;
+      </button>
+      <p id="modal-index" class="text-xs font-grotesk uppercase tracking-[0.22em] text-zinc-500">Project 01</p>
+      <h3 id="modal-title" class="mt-2 font-display font-bold text-2xl sm:text-4xl text-white">Project Title</h3>
+      <div id="modal-tags" class="mt-4 flex flex-wrap gap-2"></div>
+
+      <div class="mt-8 space-y-5 text-sm leading-relaxed text-zinc-300">
+        <div>
+          <h4 class="text-[11px] font-grotesk uppercase tracking-[0.2em] text-zinc-500 mb-1">Overview</h4>
+          <p id="modal-problem"></p>
+        </div>
+        <div>
+          <h4 class="text-[11px] font-grotesk uppercase tracking-[0.2em] text-zinc-500 mb-1">Approach</h4>
+          <p id="modal-approach"></p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+          <h4 class="text-[11px] font-grotesk uppercase tracking-[0.2em] text-zinc-400 mb-1">Impact</h4>
+          <p id="modal-impact" class="text-white font-medium"></p>
+        </div>
+        <div id="modal-links" class="flex flex-wrap gap-3 pt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- INTEGRATED "ASK RUPAM AI" FLOATING CHATBOT                -->
+  <!-- ========================================================= -->
+  <button id="chat-launcher" class="chat-launcher" type="button" aria-label="Open Ask Rupam AI">
+    <span class="launcher-dot"></span>
+    <span>Ask Rupam AI</span>
+  </button>
+
+  <aside id="chat-widget" class="chat-widget" aria-label="Ask Rupam AI Chatbot" aria-hidden="true">
+    <header class="chat-header">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="chat-avatar" id="avatar-initials">
+          <img src="/static/assets/rupam-3d.jpg" alt="Rupam AI Avatar" />
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h2 id="profile-name" class="font-display font-bold text-sm text-white truncate">Rupam's AI</h2>
+            <span class="status-pill" id="status-pill" title="Agent status">
+              <span class="status-dot"></span>
+              <span id="status-text">Checking</span>
+            </span>
+          </div>
+          <p id="profile-tagline" class="text-[11px] font-grotesk text-zinc-400 truncate">Ask me anything about Rupam</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <button id="reset-btn" class="chat-icon-btn" type="button" title="Start new conversation">New</button>
+        <button id="close-chat-btn" class="chat-icon-btn" type="button" aria-label="Close chat">&#10005;</button>
+      </div>
+    </header>
+
+    <section class="chat-body" id="chat-body" aria-live="polite">
+      <div class="welcome-card" id="welcome-card">
+        <h3>Hi! I&rsquo;m Rupam&rsquo;s personal AI agent.</h3>
+        <p>
+          I only know about <strong>Rupam Mazumder</strong> &mdash; his background, skills, projects, achievements, and experience. Want to reach him? Share your name, contact info, and message and I&rsquo;ll forward it to Telegram!
+        </p>
+        <div class="starter-chips">
+          <button class="chip" type="button" data-prompt="Who is Rupam?">Who is Rupam?</button>
+          <button class="chip" type="button" data-prompt="Show me Rupam's resume">Resume</button>
+          <button class="chip" type="button" data-prompt="Generate a PDF of Rupam's complete details">Get PDF</button>
+          <button class="chip" type="button" data-prompt="Tell me about Rupam's projects">Projects</button>
+          <button class="chip" type="button" data-prompt="How can I contact Rupam?">Contact</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="chat-footer">
+      <form id="chat-form" class="composer">
+        <textarea
+          id="message-input"
+          rows="1"
+          placeholder="Ask about Rupam or leave a message..."
+          autocomplete="off"
+          required
+        ></textarea>
+        <button type="submit" id="send-btn" class="send-btn" aria-label="Send message">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+      <p class="footer-note">Powered by Gemini &bull; Direct Telegram forwarding</p>
+    </footer>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

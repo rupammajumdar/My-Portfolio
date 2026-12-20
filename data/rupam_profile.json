@@ -1,0 +1,212 @@
+{
+  "basic": {
+    "full_name": "Rupam Mazumder",
+    "nickname": "Rupam",
+    "tagline": "NIT Raipur • Data Analyst • AI/ML & MERN Stack Developer",
+    "location": "Raipur, Chhattisgarh, India",
+    "languages": ["English", "Hindi", "Bengali", "Hinglish"],
+    "short_bio": "Metallurgical & Materials Science B.Tech sophomore at NIT Raipur who bridges engineering and digital creativity across Data Analytics, AI/ML, and Full-Stack (MERN) development. Founder of the entrepreneurial initiative zentrix_web, with 2+ years of video editing experience in Adobe Premiere Pro."
+  },
+  "personal": {
+    "likes": [
+      "Favourite cricketer: Virat Kohli",
+      "Favourite food: Biriyani",
+      "Love life: One-sided love"
+    ],
+    "dislikes": [
+      "Late replies",
+      "Busy people"
+    ],
+    "hobbies": ["Video Editing (Adobe Premiere Pro — 2+ years experience)", "Building tech & hackathon projects"],
+    "fun_facts": [
+      "Founded the entrepreneurial initiative zentrix_web.",
+      "Has over 2 years of experience in video editing with Adobe Premiere Pro.",
+      "2× Hackathon & Case Study Winner as Team Lead and a Jindal Steel Finalist.",
+      "Speaks English, Hindi, Bengali, and Hinglish."
+    ],
+    "values": [
+      "Learning by building",
+      "Teamwork and leadership",
+      "Continuous learning",
+      "Turning ideas into practical, meaningful solutions"
+    ]
+  },
+  "professional": {
+    "current_role": "Data Analyst @ Bluestock™ | Intern (Data Analyst) @ Axiom Energy | B.Tech Sophomore @ NIT Raipur",
+    "summary": "Rupam Mazumder is a B.Tech sophomore in Metallurgical & Materials Science at NIT Raipur (2025–2029) with strong skills in Data Analytics, AI/ML, and Full-Stack (MERN Stack) development. He works as a Data Analyst at Bluestock™ and as a Data Analyst Intern at Axiom Energy, mentors students at Open Links Foundation, and holds leadership roles across NIT Raipur clubs including Innovation Cell, E-Cell, and TEAM METSO. He is also a PhysicsWallah Campus Ambassador, founder of zentrix_web, a Jindal Steel Finalist, and a 2× Hackathon & Case Study Winner (as Team Lead).",
+    "skills": [
+      "Data Analytics",
+      "Artificial Intelligence & Machine Learning (AI/ML)",
+      "MERN Stack Development",
+      "Python",
+      "C++",
+      "React.js",
+      "Node.js",
+      "MongoDB",
+      "SQL & FastAPI",
+      "Video Editing (Adobe Premiere Pro — 2+ years)",
+      "Communication",
+      "Creativity and Innovation",
+      "Leadership & Team Management",
+      "Problem Solving",
+      "Teamwork"
+    ],
+    "initiatives": [
+      {
+        "name": "zentrix_web",
+        "description": "Rupam's entrepreneurial web initiative bridging engineering and digital creativity."
+      }
+    ],
+    "achievements": [
+      "Jindal Steel Finalist",
+      "2× Hackathon & Case Study Winner (Team Lead)",
+      "Higher Secondary: 85.6% (Anjangarh High School)",
+      "2+ years of video editing experience (Adobe Premiere Pro)"
+    ],
+    "experience": [
+      {
+        "role": "Data Analyst",
+        "organization": "Bluestock™",
+        "duration": "December 2026 - Present",
+        "location": "",
+        "description": "Working as a Data Analyst."
+      },
+      {
+        "role": "Mentor",
+        "organization": "Open Links Foundation",
+        "duration": "November 2026 - Present",
+        "location": "Raipur, Chhattisgarh, India",
+        "description": "Contributing to learning and community development through mentorship."
+      },
+      {
+        "role": "Executive",
+        "organization": "TEAM METSO - The Metallurgical Society of NIT Raipur",
+        "duration": "October 2026 - Present",
+        "location": "Raipur, Chhattisgarh, India",
+        "description": "Executive member of NIT Raipur's Metallurgical Society."
+      },
+      {
+        "role": "Data Analyst (Intern)",
+        "organization": "Axiom Energy",
+        "duration": "October 2026 - Present",
+        "location": "",
+        "description": "Gaining industry exposure as a Data Analyst intern."
+      },
+      {
+        "role": "Coordinator (previously Volunteer)",
+        "organization": "Innovation Cell, NIT Raipur",
+        "duration": "November 2025 - Present (Coordinator since September 2026)",
+        "location": "Raipur, Chhattisgarh, India",
+        "description": "Served as Volunteer (Nov 2025 - Aug 2026) and currently Coordinator (Sep 2026 - Present)."
+      },
+      {
+        "role": "Executive (previously Volunteer)",
+        "organization": "Entrepreneurship Cell, NIT Raipur",
+        "duration": "November 2025 - Present (Executive since August 2026)",
+        "location": "Raipur, Chhattisgarh, India",
+        "description": "Active member serving as Volunteer (Nov 2025 - Present) and Executive (Aug 2026 - Present)."
+      },
+      {
+        "role": "Campus Ambassador",
+        "organization": "PW (PhysicsWallah)",
+        "duration": "August 2025 - Present",
+        "location": "Raipur, Chhattisgarh, India",
+        "description": "Representing PhysicsWallah at NIT Raipur, driving brand awareness, student engagement, and promoting educational resources and initiatives."
+      }
+    ],
+    "projects": [
+      {
+        "name": "KrishiDrishti AI",
+        "category": "Geospatial AgriTech & Water Analytics",
+        "github": "https://github.com/rupammajumdar/KrishiDristi-1.0",
+        "live_url": "https://krishi-dristi-1-0.vercel.app/",
+        "description": "Geospatial AgriTech and water analytics platform for data-driven agricultural insights."
+      },
+      {
+        "name": "CampusKart",
+        "category": "Peer-to-Peer Student Marketplace",
+        "github": "https://github.com/rupammajumdar/CampusKart",
+        "live_url": "https://campus-kart-nine.vercel.app/",
+        "description": "Full-stack peer-to-peer marketplace tailored for college students."
+      },
+      {
+        "name": "CampusShare",
+        "category": "Full-Stack Campus Resource Sharing",
+        "description": "Full-stack web application designed for university ecosystems so students can easily find or share books, notes, and gadgets within their campus community."
+      },
+      {
+        "name": "Aqua Save",
+        "category": "IoT & Gamification (Hack-A-Cause Hackathon)",
+        "description": "Created during the Hack-A-Cause hackathon; combines IoT concepts and gamification to incentivize and reward daily water conservation habits."
+      },
+      {
+        "name": "CodeUtsava 10.0 — Enter the Spider-Verse",
+        "category": "Event Web Experience",
+        "github": "https://github.com/rupammajumdar/CodeUtsava-10.0",
+        "description": "Interactive themed web experience built for CodeUtsava 10.0."
+      },
+      {
+        "name": "Dynamic Info Card Generator",
+        "category": "Web Utility Tool",
+        "github": "https://github.com/rupammajumdar/Card-Generator",
+        "description": "Dynamic card generation web tool for quick visual info cards."
+      },
+      {
+        "name": "Modern Sliding Login Portal",
+        "category": "Frontend UI Component",
+        "github": "https://github.com/rupammajumdar/Modern-Looking-Login-Page",
+        "description": "Modern animated sliding authentication UI portal."
+      },
+      {
+        "name": "Ask Rupam — Personal AI Agent",
+        "category": "Generative AI / FastAPI / Telegram",
+        "description": "Personal digital twin AI agent built with FastAPI, Gemini API, Telegram forwarding, resume sharing, and on-demand PDF profile generation."
+      }
+    ],
+    "education": [
+      {
+        "institution": "National Institute of Technology Raipur (NIT Raipur)",
+        "degree": "Bachelor of Technology (B.Tech) in Metallurgical and Materials Science",
+        "start": "August 2025",
+        "end": "August 2029",
+        "status": "Sophomore (Current)"
+      },
+      {
+        "institution": "Anjangarh High School",
+        "degree": "Higher Secondary (Class XII)",
+        "score": "85.6%",
+        "start": "January 2017",
+        "end": "March 2025",
+        "status": "Completed"
+      }
+    ],
+    "certifications": [
+      "EduLinkUp Summer Of Code (ELUSOC) 2026",
+      "Certificate of Participation in Submission Round of CaseX Case Study Competition",
+      "Certificate of Participation in Onsite AI Filmmaking Challenge of CineGen - Central India's First AI Film-making Competition",
+      "Physics Wallah Campus Ambassador",
+      "Internship Offer Letter"
+    ],
+    "open_to": [
+      "Learning and growth opportunities",
+      "Collaborations and team projects",
+      "Networking",
+      "Internships and impactful tech/data/AI roles"
+    ]
+  },
+  "contact": {
+    "email": "majumdarrupam82@gmail.com",
+    "resume_email": "majumdarrupam22@email.com",
+    "phone": "+91 9242103594",
+    "linkedin": "https://www.linkedin.com/in/rupam2007/",
+    "github": "https://github.com/rupammajumdar",
+    "portfolio": "",
+    "instagram": "https://www.instagram.com/rupam.py",
+    "note": "If someone wants to reach Rupam, share his public links/email/phone and offer to collect their name, contact info (email/phone/handle), and message to forward directly to Rupam on Telegram."
+  },
+  "documents": {
+    "resume_image_url": "/static/assets/resume.png",
+    "profile_pdf_url": "/api/profile/pdf"
+  },
+  "faq": []
+}
