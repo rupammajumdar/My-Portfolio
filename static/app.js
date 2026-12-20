@@ -1,4 +1,15 @@
 // ============================================================
+// 0. API BASE (Same-origin on Railway/local, Railway URL on Vercel/static)
+// ============================================================
+const RAILWAY_API_BASE = "https://web-production-204c4bda.up.railway.app";
+const IS_BACKEND_HOST =
+  window.location.hostname === "127.0.0.1" ||
+  window.location.hostname === "localhost" ||
+  window.location.hostname.endsWith(".railway.app");
+const API_BASE = IS_BACKEND_HOST ? "" : RAILWAY_API_BASE;
+const apiUrl = (path) => (path.startsWith("http") ? path : `${API_BASE}${path}`);
+
+// ============================================================
 // 1. PLAYFUL CHARACTER-BY-CHARACTER LOADING SEQUENCE
 //    ("U" drops & looks -> "R" nudges -> "P", "A", "M" -> "PORTFOLIO")
 // ============================================================
@@ -624,7 +635,7 @@ if (contactForm) {
     statusEl.textContent = "Forwarding message to Rupam...";
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(apiUrl("/api/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -727,8 +738,8 @@ function escapeHtml(str) {
 async function loadMeta() {
   try {
     const [profileRes, healthRes] = await Promise.all([
-      fetch("/api/profile"),
-      fetch("/api/health"),
+      fetch(apiUrl("/api/profile")),
+      fetch(apiUrl("/api/health")),
     ]);
     if (profileRes.ok) {
       const p = await profileRes.json();
@@ -805,15 +816,15 @@ function appendMessage(role, text, options = {}) {
         card.innerHTML = `
           <div class="doc-card-title">📄 ${escapeHtml(doc.title || "Rupam's Resume")}</div>
           <div class="doc-card-actions">
-            <a class="doc-btn primary" href="${escapeHtml(doc.view_url)}" target="_blank" rel="noreferrer">View Resume ↗</a>
-            <a class="doc-btn" href="${escapeHtml(doc.download_url)}" download>Download PNG ↓</a>
-            <a class="doc-btn" href="${escapeHtml(doc.pdf_url)}" download>PDF Version ↓</a>
+            <a class="doc-btn primary" href="${escapeHtml(apiUrl(doc.view_url))}" target="_blank" rel="noreferrer">View Resume ↗</a>
+            <a class="doc-btn" href="${escapeHtml(apiUrl(doc.download_url))}" download>Download PNG ↓</a>
+            <a class="doc-btn" href="${escapeHtml(apiUrl(doc.pdf_url))}" download>PDF Version ↓</a>
           </div>`;
       } else if (doc.type === "pdf") {
         card.innerHTML = `
           <div class="doc-card-title">📑 ${escapeHtml(doc.title || "Profile PDF")}</div>
           <div class="doc-card-actions">
-            <a class="doc-btn primary" href="${escapeHtml(doc.download_url)}" download>Download PDF ↓</a>
+            <a class="doc-btn primary" href="${escapeHtml(apiUrl(doc.download_url))}" download>Download PDF ↓</a>
           </div>`;
       }
       row.appendChild(card);
@@ -847,7 +858,7 @@ async function sendMessage(text) {
   const typingRow = appendTyping();
 
   try {
-    const res = await fetch("/api/chat", {
+    const res = await fetch(apiUrl("/api/chat"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ session_id: sessionId, message: clean }),
@@ -898,7 +909,7 @@ document.querySelectorAll(".chip").forEach((chip) => {
 
 resetBtn?.addEventListener("click", async () => {
   try {
-    await fetch("/api/reset", {
+    await fetch(apiUrl("/api/reset"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ session_id: sessionId }),
